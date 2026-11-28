@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zainab Imtiaz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf8f4; --surface:#ffffff; --ink:#1d1a17; --muted:#6b635b;
+  --line:#e8e1d8; --accent:#d9480f; --accent-soft:#fde8dc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151311; --surface:#1e1b18; --ink:#f3eee8; --muted:#a79e94;
+    --line:#2f2a25; --accent:#ff8a4c; --accent-soft:#3a2318;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151311; --surface:#1e1b18; --ink:#f3eee8; --muted:#a79e94;
+  --line:#2f2a25; --accent:#ff8a4c; --accent-soft:#3a2318;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15}
+
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:20px;text-decoration:none}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:24px;list-style:none;font-size:14px;font-weight:500}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+@media(max-width:640px){nav ul{display:none}}
+
+.hero{padding:96px 0 72px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(40px,7vw,72px);max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:18px;max-width:56ch;margin:20px 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{border:1px solid var(--line);background:var(--surface)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.stat{border-top:2px solid var(--ink);padding-top:12px}
+.stat b{font-family:Fraunces,serif;font-size:34px;display:block}
+.stat small{color:var(--muted);font-size:14px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+section h2{font-size:clamp(28px,4vw,40px);margin-bottom:32px}
+
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+.about p{color:var(--muted);margin-bottom:14px}
+@media(max-width:760px){.about{grid-template-columns:1fr;gap:16px}}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card .ico{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+
+.work{display:grid;gap:16px}
+.project{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}
+.project h3{font-size:22px;margin:4px 0 8px}
+.project p{color:var(--muted);font-size:15px;max-width:60ch}
+.project .kind{font-size:13px;color:var(--muted);font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.result{text-align:right}
+.result b{font-family:Fraunces,serif;font-size:40px;color:var(--accent);display:block;line-height:1}
+.result small{color:var(--muted);font-size:13px}
+@media(max-width:640px){.project{grid-template-columns:1fr}.result{text-align:left}}
+
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:15px;font-weight:500}
+
+.contact{text-align:center}
+.contact h2{margin-bottom:12px}
+.contact p{color:var(--muted);margin-bottom:28px}
+.socials{display:flex;justify-content:center;gap:20px;margin-top:28px;font-size:14px;color:var(--muted)}
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#" class="logo">Zainab<span>.</span></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="tag">Digital Marketing Specialist</span>
+  <h1>Hi, I'm Zainab Imtiaz. I help brands <em>grow online.</em></h1>
+  <p>I plan and run social media, SEO, and paid ad campaigns that turn attention into followers, leads, and sales — backed by data, not guesswork.</p>
+  <div class="btns">
+    <a href="#work" class="btn btn-primary">See my work</a>
+    <a href="#contact" class="btn btn-ghost">Let's talk</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>3+</b><small>Years experience</small></div>
+    <div class="stat"><b>25+</b><small>Brands supported</small></div>
+    <div class="stat"><b>40+</b><small>Campaigns launched</small></div>
+    <div class="stat"><b>1M+</b><small>People reached</small></div>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <div class="eyebrow">About me</div>
+    <h2>Strategy meets creativity.</h2>
+  </div>
+  <div>
+    <p>I'm a digital marketer who loves the mix of storytelling and numbers. I work with startups, small businesses, and personal brands to build a clear online presence and reach the right audience.</p>
+    <p>My approach is simple: understand the audience, create content worth engaging with, test what works, and double down on it. Every campaign is measured, reported, and improved.</p>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="eyebrow">What I do</div>
+  <h2>Services</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <h3>Social Media Marketing</h3>
+      <p>Content calendars, captions, and community management for Instagram, Facebook, TikTok, and LinkedIn.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+      <h3>SEO</h3>
+      <p>Keyword research, on-page optimisation, and blog content that helps you rank and get found on Google.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+      <h3>Paid Advertising</h3>
+      <p>Meta Ads and Google Ads campaigns with smart targeting, A/B testing, and budget optimisation.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+      <h3>Email Marketing</h3>
+      <p>Newsletters and automated email flows that nurture leads and bring customers back.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+      <h3>Content Creation</h3>
+      <p>Graphics, short-form video ideas, and copy that matches your brand voice.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+      <h3>Analytics & Reporting</h3>
+      <p>Clear monthly reports using Google Analytics and platform insights, with next steps you can act on.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="eyebrow">Selected work</div>
+  <h2>Case studies</h2>
+  <div class="work">
+    <div class="project">
+      <div>
+        <span class="kind">Fashion boutique · Social Media</span>
+        <h3>Growing a local clothing brand on Instagram</h3>
+        <p>Rebuilt the content strategy around reels, styling tips, and customer stories, posting on a consistent schedule.</p>
+        <div class="chips"><span class="chip">Instagram</span><span class="chip">Reels</span><span class="chip">Content Strategy</span></div>
+      </div>
+      <div class="result"><b>+180%</b><small>follower growth in 4 months</small></div>
+    </div>
+    <div class="project">
+      <div>
+        <span class="kind">Online bakery · Paid Ads</span>
+        <h3>Meta Ads campaign for festive season orders</h3>
+        <p>Ran targeted carousel and video ads with lookalike audiences and retargeting for website visitors.</p>
+        <div class="chips"><span class="chip">Meta Ads</span><span class="chip">Retargeting</span><span class="chip">A/B Testing</span></div>
+      </div>
+      <div class="result"><b>4.2×</b><small>return on ad spend</small></div>
+    </div>
+    <div class="project">
+      <div>
+        <span class="kind">Education startup · SEO</span>
+        <h3>Organic traffic growth through blog SEO</h3>
+        <p>Keyword research, optimised landing pages, and a monthly blog plan targeting student search queries.</p>
+        <div class="chips"><span class="chip">SEO</span><span class="chip">Blogging</span><span class="chip">Google Search Console</span></div>
+      </div>
+      <div class="result"><b>+120%</b><small>organic traffic in 6 months</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Toolkit</div>
+  <h2>Skills & tools</h2>
+  <div class="skills">
+    <span>Meta Business Suite</span><span>Google Ads</span><span>Google Analytics 4</span>
+    <span>SEMrush</span><span>Canva</span><span>Mailchimp</span><span>WordPress</span>
+    <span>Copywriting</span><span>Content Planning</span><span>CapCut</span><span>Hootsuite</span>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <div class="eyebrow">Contact</div>
+  <h2>Let's grow your brand together.</h2>
+  <p>Have a project in mind? I'd love to hear about it.</p>
+  <a href="mailto:hello@example.com" class="btn btn-primary">Email me</a>
+  <div class="socials">
+    <a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">Behance</a>
+  </div>
+</div></section>
+
+<footer>© 2026 Zainab Imtiaz · Digital Marketing</footer>
+
+</body>
+</html>
